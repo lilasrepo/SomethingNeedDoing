@@ -19,7 +19,8 @@ public abstract class IPC : IIPC
 {
     public abstract string Name { get; }
     public abstract string Repo { get; }
-    public bool IsInstalled => Svc.PluginInterface.InstalledPlugins.Any(p => p.Name == Name && p.IsLoaded);
+    // porting-note(api13): also match InternalName -- lilasrepo display names carry " [TC api13]", so a Name-only match never finds the plugin.
+    public bool IsInstalled => Svc.PluginInterface.InstalledPlugins.Any(p => (p.InternalName == Name || p.Name == Name) && p.IsLoaded);
     public IPC() => EzIPC.Init(this, Name);
 
     public class Repos
