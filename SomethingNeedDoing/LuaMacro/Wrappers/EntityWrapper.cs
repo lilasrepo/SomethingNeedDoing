@@ -18,16 +18,19 @@ public unsafe class EntityWrapper : IWrapper
     private readonly GameObject* _obj;
     private IGameObject? DalamudObj => Svc.Objects.CreateObjectReference((nint)_obj);
     private Character* Character => IsCharacter ? (Character*)_obj : null;
-    private BattleChara* BattleChara => Type == ObjectKind.BattleNpc ? (BattleChara*)_obj : null;
+    private BattleChara* BattleChara => IsBattleChara ? (BattleChara*)_obj : null;
     private bool IsPlayer => IsCharacter && Type == ObjectKind.Pc;
     private bool IsCharacter => _obj != null && _obj->IsCharacter();
+    private bool IsBattleChara => Type is ObjectKind.BattleNpc or ObjectKind.Pc;
     private T GetCharacterValue<T>(Func<T> getter) => IsCharacter ? getter() : default!;
-    private T GetBattleCharaValue<T>(Func<T> getter) => Type == ObjectKind.BattleNpc ? getter() : default!;
+    private T GetBattleCharaValue<T>(Func<T> getter) => IsBattleChara ? getter() : default!;
 
     [LuaDocs] public ObjectKind Type => _obj->ObjectKind;
     [LuaDocs] public string Name => _obj->NameString;
+    [LuaDocs][Changelog("15.13")] public uint EntityId => _obj->EntityId;
     [LuaDocs] public Vector3 Position => _obj->Position;
     [LuaDocs] public float DistanceTo => Player.DistanceTo(Position);
+    [LuaDocs][Changelog("15.13")] public float HitboxRadius => _obj->HitboxRadius;
 
     [LuaDocs] public ulong ContentId => GetCharacterValue(() => Character->ContentId);
     [LuaDocs] public ulong AccountId => GetCharacterValue(() => Character->AccountId);

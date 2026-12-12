@@ -20,3 +20,5 @@ SomethingNeedDoing/SomethingNeedDoing.csproj
 # QuestionablePlugin.cs, and the same accepted cost: upstream additions to the ConfigureServices
 # block do not arrive on their own and must be diffed in by hand on every refresh.
 SomethingNeedDoing/Plugin.cs
+# Auto-promoted by plugin_update on 2026-12-12
+README.md

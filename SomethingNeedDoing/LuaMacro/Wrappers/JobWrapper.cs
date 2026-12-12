@@ -23,5 +23,5 @@ public class JobWrapper(uint classJobId) : IWrapper
     [LuaDocs] public bool IsDiscipleOfMagic => IsMagicDPS || IsHealer;
     [LuaDocs] public bool IsBlu => Id is 36;
     [LuaDocs] public bool IsLimited => IsBlu;
-    [LuaDocs(description: "Unsynced level (only for LocalPlayer)")] public int Level => Player.GetUnsyncedLevel((Job)Id);
+    [LuaDocs(description: "Unsynced level (only for LocalPlayer)")] public int Level => Player.GetUnsyncedLevel((Job)Id); // porting-note(api13): vendored ECommons 3.0.1.29 name for upstream's Player.GetLevel(Job)
 }
