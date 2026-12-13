@@ -29,10 +29,10 @@ public static class FirstTimeWarningModal
         using var popup = ImRaii.PopupModal($"FirstTimeWarningPopup##{nameof(FirstTimeWarningModal)}", ref isOpen, ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoTitleBar);
         if (!popup) return;
 
-        ImGui.TextWrapped($"{P.Name} has been fully rewritten to support the framework changes from API 12.");
-        ImGui.BulletText("Native macros should work much the same as before.");
-        ImGui.BulletText("Lua macros will not work at all. Scripts authors will need to write new scripts.");
-        ImGui.BulletText("There is a legacy macro importer located in the settings menu.");
+        ImGui.TextWrapped(TcLoc.T($"{P.Name} has been fully rewritten to support the framework changes from API 12."));
+        ImGui.BulletText(TcLoc.T("Native macros should work much the same as before."));
+        ImGui.BulletText(TcLoc.T("Lua macros will not work at all. Scripts authors will need to write new scripts."));
+        ImGui.BulletText(TcLoc.T("There is a legacy macro importer located in the settings menu."));
 
         ImGui.Spacing();
         ImGuiEx.TextCentered(ImGuiColors.DalamudGrey, $"This message will only be displayed once and will stop showing upon the release of API13.");

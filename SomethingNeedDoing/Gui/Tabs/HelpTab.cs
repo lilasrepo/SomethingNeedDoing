@@ -12,11 +12,11 @@ public partial class HelpTab
     public void Draw()
     {
         ImGuiEx.EzTabBar("Tabs",
-            ("General", HelpGeneralTab.DrawTab, null, false),
-            ("Commands", _commandsTab.DrawTab, null, false),
-            ("Lua", _luaTab.DrawTab, null, false),
-            ("Cli", _cliTab.DrawTab, null, false),
-            ("Clicks", HelpClicksTab.DrawTab, null, false),
-            ("Keys & Sends", HelpKeysTab.DrawTab, null, false));
+            (TcLoc.L("General"), HelpGeneralTab.DrawTab, null, false),
+            (TcLoc.L("Commands"), _commandsTab.DrawTab, null, false),
+            (TcLoc.L("Lua"), _luaTab.DrawTab, null, false),
+            (TcLoc.L("Cli"), _cliTab.DrawTab, null, false),
+            (TcLoc.L("Clicks"), HelpClicksTab.DrawTab, null, false),
+            (TcLoc.L("Keys & Sends"), HelpKeysTab.DrawTab, null, false));
     }
 }

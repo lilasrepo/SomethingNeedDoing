@@ -52,13 +52,13 @@ public partial class MacroSettingsSection
             DrawDependencies(selectedMacro);
         }
         else
-            ImGui.TextColored(ImGuiColors.DalamudGrey, "Select a macro to view and edit its settings");
+            ImGui.TextColored(ImGuiColors.DalamudGrey, TcLoc.T("Select a macro to view and edit its settings"));
     }
 
     private void DrawMacroConfig(ConfigMacro selectedMacro)
     {
         if (selectedMacro.Metadata.Configs.Count == 0) return;
-        ImGuiUtils.Section("Macro Configuration", () =>
+        ImGuiUtils.Section(TcLoc.T("Macro Configuration"), () =>
         {
             var sectionOrder = new List<string>();
             var grouped = new Dictionary<string, List<KeyValuePair<string, MacroConfigItem>>>();
@@ -104,13 +104,13 @@ public partial class MacroSettingsSection
         ImGui.SameLine(ImGui.GetContentRegionAvail().X - 80);
         using (ImRaii.Disabled(configValue.IsValueDefault()))
         {
-            if (ImGui.Button("Reset", new Vector2(70, 0)))
+            if (ImGui.Button(TcLoc.L("Reset"), new Vector2(70, 0)))
             {
                 configValue.Value = configValue.DefaultValue;
                 C.Save();
             }
         }
-        ImGuiEx.Tooltip($"Reset to default value: {configValue.DefaultValue}");
+        ImGuiEx.Tooltip(TcLoc.T($"Reset to default value: {configValue.DefaultValue}"));
         ImGui.Spacing();
 
         var valueChanged = false;
@@ -133,7 +133,7 @@ public partial class MacroSettingsSection
                 if (configValue.MinValue != null || configValue.MaxValue != null)
                 {
                     ImGui.SameLine();
-                    ImGui.TextColored(ImGuiColors.DalamudGrey, $"Range: {intMin} - {intMax}");
+                    ImGui.TextColored(ImGuiColors.DalamudGrey, TcLoc.T($"Range: {intMin} - {intMax}"));
                 }
                 break;
 
@@ -154,7 +154,7 @@ public partial class MacroSettingsSection
                 if (configValue.MinValue != null || configValue.MaxValue != null)
                 {
                     ImGui.SameLine();
-                    ImGui.TextColored(ImGuiColors.DalamudGrey, $"Range: {floatMin:F2} - {floatMax:F2}");
+                    ImGui.TextColored(ImGuiColors.DalamudGrey, TcLoc.T($"Range: {floatMin:F2} - {floatMax:F2}"));
                 }
                 break;
 
@@ -181,7 +181,7 @@ public partial class MacroSettingsSection
                     }
                 }
                 else
-                    ImGui.TextColored(ImGuiColors.DalamudRed, "No choices defined");
+                    ImGui.TextColored(ImGuiColors.DalamudRed, TcLoc.T("No choices defined"));
                 break;
 
             case var t when t == typeof(List<string>):
@@ -206,7 +206,7 @@ public partial class MacroSettingsSection
                     }
 
                     ImGui.SameLine();
-                    if (ImGui.Button("Remove"))
+                    if (ImGui.Button(TcLoc.L("Remove")))
                     {
                         list.RemoveAt(i);
                         valueChanged = true;
@@ -276,10 +276,10 @@ public partial class MacroSettingsSection
 
     private void DrawGeneralInfo(ConfigMacro selectedMacro)
     {
-        ImGuiUtils.Section("General Information", () =>
+        ImGuiUtils.Section(TcLoc.T("General Information"), () =>
         {
             ImGui.AlignTextToFramePadding();
-            ImGui.Text("Author:");
+            ImGui.Text(TcLoc.T("Author:"));
             ImGui.SameLine(100);
 
             var author = selectedMacro.Metadata.Author ?? string.Empty;
@@ -291,7 +291,7 @@ public partial class MacroSettingsSection
             }
 
             ImGui.AlignTextToFramePadding();
-            ImGui.Text("Version:");
+            ImGui.Text(TcLoc.T("Version:"));
             ImGui.SameLine(100);
 
             var version = selectedMacro.Metadata.Version ?? string.Empty;
@@ -303,7 +303,7 @@ public partial class MacroSettingsSection
             }
 
             ImGui.AlignTextToFramePadding();
-            ImGui.Text("Description:");
+            ImGui.Text(TcLoc.T("Description:"));
 
             var description = selectedMacro.Metadata.Description ?? string.Empty;
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
@@ -313,32 +313,32 @@ public partial class MacroSettingsSection
                 C.Save();
             }
 
-            if (ImGui.Button("Write Metadata to Content"))
+            if (ImGui.Button(TcLoc.L("Write Metadata to Content")))
             {
                 if (_metadataParser.WriteMetadata(selectedMacro, OnContentUpdated))
                     FrameworkLogger.Debug($"Wrote metadata to macro {selectedMacro.Name}");
                 else
                     FrameworkLogger.Error($"Failed to write metadata to macro {selectedMacro.Name}");
             }
-            ImGuiEx.Tooltip("Writes the current metadata (author, version, description, dependencies, triggers) to the macro content. If metadata already exists, it will be updated.");
+            ImGuiEx.Tooltip(TcLoc.T("Writes the current metadata (author, version, description, dependencies, triggers) to the macro content. If metadata already exists, it will be updated."));
 
             ImGui.SameLine();
 
-            if (ImGui.Button("Read Metadata from Content"))
+            if (ImGui.Button(TcLoc.L("Read Metadata from Content")))
             {
                 selectedMacro.Metadata = _metadataParser.ParseMetadata(selectedMacro.Content);
                 C.Save();
             }
-            ImGuiEx.Tooltip("Reads metadata (author, version, description, dependencies, triggers) from the macro content and updates the settings.");
+            ImGuiEx.Tooltip(TcLoc.T("Reads metadata (author, version, description, dependencies, triggers) from the macro content and updates the settings."));
         });
     }
 
     private void DrawGitInfo(ConfigMacro selectedMacro)
     {
-        ImGuiUtils.Section("Git Information", () =>
+        ImGuiUtils.Section(TcLoc.T("Git Information"), () =>
         {
             ImGui.AlignTextToFramePadding();
-            ImGui.Text("GitHub URL:");
+            ImGui.Text(TcLoc.T("GitHub URL:"));
             ImGui.SameLine(100);
 
             var repoUrl = selectedMacro.GitInfo.RepositoryUrl;
@@ -348,13 +348,13 @@ public partial class MacroSettingsSection
                 selectedMacro.GitInfo.RepositoryUrl = repoUrl;
                 C.Save();
             }
-            ImGuiEx.Tooltip("Enter a GitHub URL (e.g., https://github.com/owner/repo/blob/branch/path)");
+            ImGuiEx.Tooltip(TcLoc.T("Enter a GitHub URL (e.g., https://github.com/owner/repo/blob/branch/path)"));
 
             if (selectedMacro.IsGitMacro)
             {
                 ImGui.AlignTextToFramePadding();
                 var autoUpdate = selectedMacro.GitInfo.AutoUpdate;
-                if (ImGui.Checkbox("Auto Update", ref autoUpdate))
+                if (ImGui.Checkbox(TcLoc.L("Auto Update"), ref autoUpdate))
                 {
                     selectedMacro.GitInfo.AutoUpdate = autoUpdate;
                     C.Save();
@@ -389,10 +389,10 @@ public partial class MacroSettingsSection
 
     private void DrawCraftLoop(ConfigMacro selectedMacro)
     {
-        ImGuiUtils.Section("CraftLoop Settings", () =>
+        ImGuiUtils.Section(TcLoc.T("CraftLoop Settings"), () =>
         {
             var craftingLoop = selectedMacro.Metadata.CraftingLoop;
-            if (ImGui.Checkbox("Enable Crafting Loop", ref craftingLoop))
+            if (ImGui.Checkbox(TcLoc.L("Enable Crafting Loop"), ref craftingLoop))
             {
                 selectedMacro.Metadata.CraftingLoop = craftingLoop;
                 C.Save();
@@ -404,7 +404,7 @@ public partial class MacroSettingsSection
 
                 var loopCount = selectedMacro.Metadata.CraftLoopCount;
                 ImGui.SetNextItemWidth(100);
-                if (ImGui.InputInt("Loop Count", ref loopCount))
+                if (ImGui.InputInt(TcLoc.L("Loop Count"), ref loopCount))
                 {
                     if (loopCount < -1)
                         loopCount = -1;
@@ -414,7 +414,7 @@ public partial class MacroSettingsSection
                 }
 
                 ImGui.SameLine();
-                ImGui.TextColored(ImGuiColors.DalamudGrey, "(-1 = infinite)");
+                ImGui.TextColored(ImGuiColors.DalamudGrey, TcLoc.T("(-1 = infinite)"));
 
                 ImGui.Unindent(20);
             }
@@ -423,7 +423,7 @@ public partial class MacroSettingsSection
 
     private void DrawTriggers(ConfigMacro selectedMacro)
     {
-        ImGuiUtils.Section("Trigger Events", () =>
+        ImGuiUtils.Section(TcLoc.T("Trigger Events"), () =>
         {
             var events = new List<TriggerEvent>(selectedMacro.Metadata.TriggerEvents);
             if (ImGuiUtils.EnumCheckboxes(ref events, [TriggerEvent.None]))
@@ -436,7 +436,7 @@ public partial class MacroSettingsSection
                 ImGui.Separator();
                 ImGui.Spacing();
 
-                ImGui.Text("Addon Event Configuration");
+                ImGui.Text(TcLoc.T("Addon Event Configuration"));
                 ImGui.Spacing();
 
                 var addonConfig = selectedMacro.Metadata.AddonEventConfig ?? new AddonEventConfig();
@@ -444,7 +444,7 @@ public partial class MacroSettingsSection
                 var eventType = addonConfig.EventType;
 
                 ImGui.AlignTextToFramePadding();
-                ImGui.Text("Addon Name:");
+                ImGui.Text(TcLoc.T("Addon Name:"));
                 ImGui.SameLine(100);
 
                 ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
@@ -456,7 +456,7 @@ public partial class MacroSettingsSection
                 }
 
                 ImGui.AlignTextToFramePadding();
-                ImGui.Text("Event Type:");
+                ImGui.Text(TcLoc.T("Event Type:"));
                 ImGui.SameLine(100);
 
                 ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
@@ -467,7 +467,7 @@ public partial class MacroSettingsSection
                     C.Save();
                 }
 
-                if (ImGui.Button("Clear Addon Event Config"))
+                if (ImGui.Button(TcLoc.L("Clear Addon Event Config")))
                 {
                     selectedMacro.Metadata.AddonEventConfig = null;
                     C.Save();
@@ -527,10 +527,10 @@ public partial class MacroSettingsSection
 
     private void DrawDependencies(ConfigMacro selectedMacro)
     {
-        ImGuiUtils.Section("Macro Dependencies", () =>
+        ImGuiUtils.Section(TcLoc.T("Macro Dependencies"), () =>
         {
             if (selectedMacro.Metadata.Dependencies.Count == 0)
-                ImGui.TextColored(ImGuiColors.DalamudGrey, "No macro dependencies configured");
+                ImGui.TextColored(ImGuiColors.DalamudGrey, TcLoc.T("No macro dependencies configured"));
             else
             {
                 for (var i = 0; i < selectedMacro.Metadata.Dependencies.Count; i++)
@@ -549,7 +549,7 @@ public partial class MacroSettingsSection
                     ImGuiEx.IconWithText(icon, displayName);
 
                     ImGui.SameLine(ImGui.GetContentRegionAvail().X - 30);
-                    if (ImGuiUtils.IconButton(FontAwesomeIcon.Trash, "Remove dependency"))
+                    if (ImGuiUtils.IconButton(FontAwesomeIcon.Trash, TcLoc.T("Remove dependency")))
                     {
                         selectedMacro.Metadata.Dependencies.RemoveAt(i--);
                         C.Save();
@@ -561,7 +561,7 @@ public partial class MacroSettingsSection
             ImGui.Separator();
             ImGui.Spacing();
 
-            ImGui.Text("Add New Dependency");
+            ImGui.Text(TcLoc.T("Add New Dependency"));
             ImGui.Spacing();
 
             ImGuiEx.EnumRadio(ref _dependencyType, true);
@@ -570,7 +570,7 @@ public partial class MacroSettingsSection
 
             if (_dependencyType == DependencyType.Local)
             {
-                ImGui.Text("Local Dependency Type:");
+                ImGui.Text(TcLoc.T("Local Dependency Type:"));
                 ImGui.Spacing();
 
                 ImGuiEx.EnumRadio(ref _localDependencyType, true);
@@ -593,9 +593,9 @@ public partial class MacroSettingsSection
                 {
                     ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
                     ImGui.InputText("##LocalFilePath", ref _localFilePath, 1000);
-                    ImGuiEx.Tooltip("Enter the full path to a local file");
+                    ImGuiEx.Tooltip(TcLoc.T("Enter the full path to a local file"));
 
-                    if (ImGui.Button("Add File Dependency"))
+                    if (ImGui.Button(TcLoc.L("Add File Dependency")))
                     {
                         if (!string.IsNullOrWhiteSpace(_localFilePath))
                         {
@@ -610,9 +610,9 @@ public partial class MacroSettingsSection
             {
                 ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
                 ImGui.InputText("##GitUrl", ref _gitUrl, 1000);
-                ImGuiEx.Tooltip("Enter a GitHub URL (e.g., https://github.com/owner/repo or https://github.com/owner/repo/blob/branch/path)");
+                ImGuiEx.Tooltip(TcLoc.T("Enter a GitHub URL (e.g., https://github.com/owner/repo or https://github.com/owner/repo/blob/branch/path)"));
 
-                if (ImGui.Button("Add Dependency"))
+                if (ImGui.Button(TcLoc.L("Add Dependency")))
                 {
                     if (!string.IsNullOrWhiteSpace(_gitUrl))
                     {

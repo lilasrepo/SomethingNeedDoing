@@ -1,0 +1,297 @@
+{
+  "_config": {
+    "project": "SomethingNeedDoing",
+    "pi_expr": "global::ECommons.DalamudServices.Svc.PluginInterface",
+    "include": [
+      "Gui/MainWindow.cs",
+      "Gui/MacroEditor.cs",
+      "Gui/StatusWindow.cs",
+      "Gui/Modals/*.cs",
+      "Gui/Tabs/HelpTab.cs",
+      "Gui/Tabs/HelpGeneralTab.cs",
+      "Gui/Tabs/MacroSettingsSection.cs",
+      "Gui/Tabs/MacrosTab.cs",
+      "Gui/Tabs/SettingsTab.cs"
+    ],
+    "extra_calls": {
+      "ImGuiUtils.Section": {
+        "args": [
+          0
+        ],
+        "kind": "T"
+      },
+      "ImGuiUtils.IconButton": {
+        "args": [
+          1
+        ],
+        "kind": "T"
+      },
+      "ImGuiUtils.IconButtonWithNotification": {
+        "args": [
+          3
+        ],
+        "kind": "T"
+      },
+      "ImGuiUtils.IconMenuItem": {
+        "args": [
+          1
+        ],
+        "kind": "T"
+      },
+      "ImGuiUtils.Button": {
+        "args": [
+          2
+        ],
+        "kind": "T"
+      },
+      "ImGuiUtils.EnumRadioButtons": {
+        "args": [
+          1
+        ],
+        "kind": "T"
+      },
+      "ImRaii.TabItem": {
+        "args": [
+          0
+        ],
+        "kind": "L"
+      },
+      "ImRaii.Menu": {
+        "args": [
+          0
+        ],
+        "kind": "L"
+      },
+      "ImGui.InputTextWithHint": {
+        "args": [
+          1
+        ],
+        "kind": "T"
+      }
+    },
+    "hooks": [
+      {
+        "file": "Gui/Modals/CreateMacroModal.cs",
+        "find": "CenteredButtons((\"Importing...\",",
+        "replace": "CenteredButtons((TcLoc.T(\"Importing...\"),"
+      },
+      {
+        "file": "Gui/Modals/CreateMacroModal.cs",
+        "find": "CenteredButtons((\"Create\", async",
+        "replace": "CenteredButtons((TcLoc.T(\"Create\"), async"
+      },
+      {
+        "file": "Gui/Modals/MigrationModal.cs",
+        "find": "CenteredButtons((\"Close\", Close));",
+        "replace": "CenteredButtons((TcLoc.T(\"Close\"), Close));"
+      },
+      {
+        "file": "Gui/Modals/MigrationModal.cs",
+        "find": "CenteredButtons((\"Import Selected Macros\",",
+        "replace": "CenteredButtons((TcLoc.T(\"Import Selected Macros\"),"
+      },
+      {
+        "file": "Gui/Modals/MigrationModal.cs",
+        "find": "(\"Cancel\", Close));",
+        "replace": "(TcLoc.T(\"Cancel\"), Close));"
+      },
+      {
+        "file": "Gui/Modals/VersionHistoryModal.cs",
+        "find": "CenteredButtons((\"Close\", Close));",
+        "replace": "CenteredButtons((TcLoc.T(\"Close\"), Close));"
+      },
+      {
+        "file": "Gui/Tabs/SettingsTab.cs",
+        "find": "ImGui.TextWrapped($\"Import macros from the old version of {P.Name}. These are not guaranteed to work any more but can be imported as a reference.\\n\" +\r\n            \"You can copy an old config to clipboard and click the import button, or it will automatically attempt to find the old config file.\");",
+        "replace": "ImGui.TextWrapped(TcLoc.T($\"Import macros from the old version of {P.Name}. These are not guaranteed to work any more but can be imported as a reference.\\n\" +\r\n            $\"You can copy an old config to clipboard and click the import button, or it will automatically attempt to find the old config file.\"));"
+      }
+    ]
+  },
+  "strings": {
+    "{0} running": "{0} 個執行中",
+    "No macros running": "沒有執行中的巨集",
+    "Toggle Line Numbers": "切換行號",
+    "Show Whitespace": "顯示空白字元",
+    "Syntax Highlighting": "語法上色",
+    "Settings": "設定",
+    "Name: {0}  |  Lines: {1}  |  Chars: {2}  |  Column: {3}  |  Readonly: {4}  |": "名稱：{0}  |  行數：{1}  |  字元：{2}  |  欄：{3}  |  唯讀：{4}  |",
+    "Type: {0}": "類型：{0}",
+    "MacrosLibrary": "巨集庫",
+    "Help": "說明",
+    "Create New Macro": "建立新巨集",
+    "Name:": "名稱：",
+    "Type:": "類型：",
+    "Optional: Import from Github": "選用：從 GitHub 匯入",
+    "GitHub URL:": "GitHub 網址：",
+    "Enter a GitHub URL (e.g., https://github.com/owner/repo/blob/branch/path)": "輸入 GitHub 網址（例如 https://github.com/owner/repo/blob/branch/path）",
+    "{0} has been fully rewritten to support the framework changes from API 12.": "{0} 已完全改寫，以支援 API 12 的框架變更。",
+    "Native macros should work much the same as before.": "原生巨集應該和以前差不多可以正常運作。",
+    "Lua macros will not work at all. Scripts authors will need to write new scripts.": "Lua 巨集將完全無法運作。腳本作者需要重寫新的腳本。",
+    "There is a legacy macro importer located in the settings menu.": "設定選單中有舊版巨集匯入工具。",
+    "Migration Preview Failed": "移轉預覽失敗",
+    "Import Macros": "匯入巨集",
+    "Review the macros that will be imported from the old configuration.": "檢查將從舊設定匯入的巨集。",
+    "Select All New Macros": "選取所有新巨集",
+    "in {0}": "位於 {0}",
+    "Content:": "內容：",
+    "Settings:": "設定：",
+    "Crafting Loop: {0}": "製作循環：{0}",
+    "Loop Count: {0}": "循環次數：{0}",
+    "Trigger Events: {0}": "觸發事件：{0}",
+    "Cancel": "取消",
+    "Loading commit history...": "正在載入 commit 紀錄……",
+    "No commit history available.": "沒有可用的 commit 紀錄。",
+    "Current Version": "目前版本",
+    "Update": "更新",
+    "Restore": "還原",
+    "Author: {0} - {1:g}": "作者：{0} - {1:g}",
+    "Show All Macros": "顯示所有巨集",
+    "Show Running Macros Only": "只顯示執行中的巨集",
+    "Hide Trigger Events": "隱藏觸發事件",
+    "Show Trigger Events": "顯示觸發事件",
+    "Macro Status": "巨集狀態",
+    "Expand": "展開",
+    "Collapse": "收合",
+    "({0} temp)": "（{0} 個暫時）",
+    "Resume": "繼續",
+    "Pause": "暫停",
+    "Stop": "停止",
+    "Registered Trigger Events": "已註冊的觸發事件",
+    "No trigger events registered": "沒有已註冊的觸發事件",
+    "{0} is an expansion of the native macro system, with smart helpers, additional commands and modifiers, and unlimited macros.": "{0} 擴充了遊戲原生的巨集系統，提供智慧輔助、額外的指令與修飾詞，以及無限數量的巨集。",
+    "It also supports scripting with Lua, so you can write macros that are more complex than the native system can handle.": "也支援以 Lua 撰寫腳本，可以寫出比原生系統更複雜的巨集。",
+    "Status Monitoring": "狀態監控",
+    "That status window shows all currently running macros and their current state": "狀態視窗會顯示所有執行中的巨集及其目前狀態",
+    "Macro States": "巨集狀態",
+    "Ready: Macro has been loaded but hasn't started running": "Ready：巨集已載入但尚未開始執行",
+    "Running: Macro is currently executing": "Running：巨集正在執行",
+    "Paused: Macro execution has been temporarily stopped": "Paused：巨集已暫停執行",
+    "Completed: Macro has finished execution": "Completed：巨集已執行完畢",
+    "Failed: Macro encountered an error during execution": "Failed：巨集執行時發生錯誤",
+    "Trigger Events": "觸發事件",
+    "Macros can be configured to trigger automatically based on specific game events:": "巨集可以設定為在特定遊戲事件發生時自動觸發：",
+    "Lua macros can also be configured to have individual functions trigger automatically (provided the script was already running).": "Lua 巨集也可以設定讓個別函式自動觸發（前提是腳本已在執行）。",
+    "Any function that begins with the name of a TriggerEvent will be registered in the {0} when the script is started.": "腳本開始時，任何以 TriggerEvent 名稱開頭的函式都會註冊到 {0}。",
+    "For {0} specifically, the event name must be followed by the addon name and event type, such as": "{0} 比較特別，事件名稱後面必須接上 addon 名稱與事件類型，例如",
+    "OnAddonEvent_SelectYesno_PostSetup": "",
+    "Macro Metadata": "巨集中繼資料",
+    "General": "一般",
+    "Macros can be configured with metadata to provide specific configurations to the framework regarding macro execution.": "巨集可以設定中繼資料，向框架提供執行巨集時的特定設定。",
+    "The metadata can be edited in the Macros Settings section when a macro is selected in the library.": "在巨集庫中選取巨集後，可以在巨集設定區編輯中繼資料。",
+    "The metadata can be written to the file using the button provided in the above section. This is crucial for macros stored remotely (i.e. github) for the framework to know what settings to use when they're imported": "可以用上方區塊的按鈕把中繼資料寫入檔案。對存放在遠端（例如 GitHub）的巨集來說這點很重要，框架才知道匯入時要用哪些設定",
+    "Dependencies and conflicts": "相依與衝突",
+    "Macros can also be configured to require other plugins to run, and a message will be printed if the requirement is not met.": "巨集也可以設定需要其他插件才能執行，未符合時會顯示訊息。",
+    "Similiarly, macros can be configured to disable other plugins while running, though this requires plugins to be pre-defined in the framework to support this.": "同樣地，巨集也可以設定在執行時停用其他插件，但這需要框架預先定義支援的插件。",
+    "Like plugin dependencies, macros can support relying on other macros, whether they're local (already loaded into snd) or remote (i.e. github)": "和插件相依一樣，巨集也可以依賴其他巨集，無論是本機（已載入 SND）或遠端（例如 GitHub）",
+    "Git Integration": "Git 整合",
+    "Macros can now be connected to a github url and auto converted into a \"Git Macro\"": "巨集現在可以連結 GitHub 網址，並自動轉換為「Git 巨集」",
+    "Git macros support auto updating when a new version is released (checked on startup), and going between versions via the version history modal (found in the Macro Settings section)": "Git 巨集支援在新版本發布時自動更新（啟動時檢查），也可以透過版本紀錄視窗（在巨集設定區）切換版本",
+    "A macro is automatically identified as a git macro when it has a repository url in its metadata. To convert a git macro back into a local macro, simply wipe the url or click the Reset Git Data button in the settings": "中繼資料中有儲存庫網址的巨集會自動視為 Git 巨集。要把 Git 巨集轉回本機巨集，只要清除網址，或點擊設定中的 Reset Git Data 按鈕即可",
+    "Commands": "指令",
+    "Lua": "",
+    "Cli": "",
+    "Clicks": "",
+    "Keys & Sends": "",
+    "Select a macro to view and edit its settings": "選取巨集以檢視並編輯其設定",
+    "Macro Configuration": "巨集設定",
+    "Reset": "重置",
+    "Reset to default value: {0}": "重置為預設值：{0}",
+    "Range: {0} - {1}": "範圍：{0} - {1}",
+    "Range: {0:F2} - {1:F2}": "範圍：{0:F2} - {1:F2}",
+    "No choices defined": "沒有定義選項",
+    "Remove": "移除",
+    "General Information": "一般資訊",
+    "Author:": "作者：",
+    "Version:": "版本：",
+    "Description:": "說明：",
+    "Write Metadata to Content": "將中繼資料寫入內容",
+    "Writes the current metadata (author, version, description, dependencies, triggers) to the macro content. If metadata already exists, it will be updated.": "將目前的中繼資料（作者、版本、說明、相依、觸發）寫入巨集內容。若已有中繼資料則會更新。",
+    "Read Metadata from Content": "從內容讀取中繼資料",
+    "Reads metadata (author, version, description, dependencies, triggers) from the macro content and updates the settings.": "從巨集內容讀取中繼資料（作者、版本、說明、相依、觸發）並更新設定。",
+    "Git Information": "Git 資訊",
+    "Auto Update": "自動更新",
+    "CraftLoop Settings": "CraftLoop 設定",
+    "Enable Crafting Loop": "啟用製作循環",
+    "Loop Count": "循環次數",
+    "(-1 = infinite)": "（-1 = 無限）",
+    "Addon Event Configuration": "Addon 事件設定",
+    "Addon Name:": "Addon 名稱：",
+    "Event Type:": "事件類型：",
+    "Clear Addon Event Config": "清除 Addon 事件設定",
+    "Macro Dependencies": "巨集相依",
+    "No macro dependencies configured": "沒有設定巨集相依",
+    "Remove dependency": "移除相依",
+    "Add New Dependency": "新增相依",
+    "Local Dependency Type:": "本機相依類型：",
+    "Enter the full path to a local file": "輸入本機檔案的完整路徑",
+    "Add File Dependency": "新增檔案相依",
+    "Enter a GitHub URL (e.g., https://github.com/owner/repo or https://github.com/owner/repo/blob/branch/path)": "輸入 GitHub 網址（例如 https://github.com/owner/repo 或 https://github.com/owner/repo/blob/branch/path）",
+    "Add Dependency": "新增相依",
+    "Search Folders & Macros...": "搜尋資料夾與巨集……",
+    "FOLDERS": "資料夾",
+    "Expand folder tree": "展開資料夾樹",
+    "Collapse folder tree": "收合資料夾樹",
+    "Create a new macro": "建立新巨集",
+    "Create a new folder": "建立新資料夾",
+    "Error loading folders": "載入資料夾時發生錯誤",
+    "No macros in this folder": "此資料夾中沒有巨集",
+    "Error loading macros": "載入巨集時發生錯誤",
+    "Folder: {0}": "資料夾：{0}",
+    "Rename Folder": "重新命名資料夾",
+    "Delete Folder": "刪除資料夾",
+    "Delete this folder and move all macros to root folder": "刪除此資料夾，並將所有巨集移到根資料夾",
+    "SEARCH RESULTS": "搜尋結果",
+    "MATCHING MACROS": "符合的巨集",
+    "No matching folders or macros": "沒有符合的資料夾或巨集",
+    "Move {0}": "移動 {0}",
+    "Move folder {0}": "移動資料夾 {0}",
+    "Run": "執行",
+    "Copy Content": "複製內容",
+    "Rename": "重新命名",
+    "Delete": "刪除",
+    "Type": "類型",
+    "Native": "原生",
+    "Move to folder": "移到資料夾",
+    "Select destination folder:": "選擇目的資料夾：",
+    "Root": "根目錄",
+    "Create new folder...": "建立新資料夾……",
+    "General Settings": "一般設定",
+    "ChatType": "聊天頻道",
+    "ErrorChatType": "錯誤訊息頻道",
+    "Propagate Controls to Child Macros": "操作同步套用到子巨集",
+    "When enabled, pausing, resuming and stopping macros will also pause, resume and stop the child macros.": "啟用後，暫停、繼續與停止巨集時，子巨集也會一併暫停、繼續與停止。",
+    "Auto-open Status Window on Script Start": "腳本開始時自動打開狀態視窗",
+    "When enabled, the macro status window will automatically open when a script starts running.": "啟用後，腳本開始執行時會自動打開巨集狀態視窗。",
+    "Crafting Settings": "製作設定",
+    "Skip craft actions when not crafting": "不在製作中時跳過製作技能",
+    "Smart wait for crafting actions": "智慧等待製作技能",
+    "Skip quality increasing actions when at 100% HQ chance": "HQ 機率達 100% 時跳過提升品質的技能",
+    "Count /loop number as total iterations": "將 /loop 次數視為總執行次數",
+    "Always echo /loop commands": "一律以默語顯示 /loop 指令",
+    "Use CraftLoop template": "使用 CraftLoop 範本",
+    "Start crafting loops from recipe note window": "從製作筆記視窗開始製作循環",
+    "CraftLoop maxwait value": "CraftLoop maxwait 值",
+    "CraftLoop echo": "CraftLoop 默語",
+    "Error Handling": "錯誤處理",
+    "Stop on error": "發生錯誤時停止",
+    "Only meant for native macros.": "僅適用於原生巨集。",
+    "Max Timeout Retries": "逾時最大重試次數",
+    "Noisy Errors": "錯誤時發出聲音",
+    "Beep Frequency": "提示音頻率",
+    "Beep Duration": "提示音長度",
+    "Beep Count": "提示音次數",
+    "Lua Options": "Lua 選項",
+    "Lua require paths (where to look for Lua modules):": "Lua require 路徑（尋找 Lua 模組的位置）：",
+    "Path #{0}": "路徑 #{0}",
+    "This path is valid.": "此路徑有效。",
+    "This path is invalid.": "此路徑無效。",
+    "Add Path": "新增路徑",
+    "Legacy Macro Import": "舊版巨集匯入",
+    "Import": "匯入",
+    "Import macros from the old version of {0}. These are not guaranteed to work any more but can be imported as a reference.\nYou can copy an old config to clipboard and click the import button, or it will automatically attempt to find the old config file.": "從舊版 {0} 匯入巨集。不保證這些巨集仍能運作，但可以匯入作為參考。\n你可以把舊設定複製到剪貼簿再點擊匯入按鈕，否則會自動嘗試尋找舊的設定檔。",
+    "Importing...": "匯入中……",
+    "Create": "建立",
+    "Close": "關閉",
+    "Import Selected Macros": "匯入選取的巨集"
+  }
+}

@@ -49,18 +49,18 @@ public static class MigrationModal
 
         if (!migrationValid)
         {
-            ImGuiEx.Text(ImGuiColors.DalamudRed, "Migration Preview Failed");
+            ImGuiEx.Text(ImGuiColors.DalamudRed, TcLoc.T("Migration Preview Failed"));
 
             using (var errorBox = ImRaii.Child("ErrorBox", new Vector2(400, 100), false))
                 ImGui.TextWrapped(errorMessage);
 
-            ImGuiUtils.CenteredButtons(("Close", Close));
+            ImGuiUtils.CenteredButtons((TcLoc.T("Close"), Close));
 
             return;
         }
 
-        ImGui.TextColored(ImGuiColors.DalamudViolet, "Import Macros");
-        ImGui.TextUnformatted("Review the macros that will be imported from the old configuration.");
+        ImGui.TextColored(ImGuiColors.DalamudViolet, TcLoc.T("Import Macros"));
+        ImGui.TextUnformatted(TcLoc.T("Review the macros that will be imported from the old configuration."));
         ImGui.Separator();
         ImGui.Spacing();
 
@@ -70,7 +70,7 @@ public static class MigrationModal
         //using (ImRaii.PushStyle(ImGuiStyleVar.ButtonTextAlign, new Vector2(0, 0.5f)))
         {
             var buttonHeight = ImGui.GetFrameHeight() * 1.5f;
-            if (ImGui.Button("Select All New Macros", new Vector2(-1, buttonHeight)))
+            if (ImGui.Button(TcLoc.L("Select All New Macros"), new Vector2(-1, buttonHeight)))
             {
                 selectAllNewMacros = !selectAllNewMacros;
                 var keys = newMacros.Keys.ToList();
@@ -102,7 +102,7 @@ public static class MigrationModal
                     {
                         ImGuiEx.TextV($"{name} ({macro.Type})");
                         ImGui.SameLine();
-                        ImGuiEx.TextV(ImGuiColors.DalamudGrey, $"in {macro.FolderPath}");
+                        ImGuiEx.TextV(ImGuiColors.DalamudGrey, TcLoc.T($"in {macro.FolderPath}"));
                     }
                 }
                 if (ImGui.IsItemHovered() && ImGui.IsMouseDoubleClicked(ImGuiMouseButton.Left))
@@ -112,17 +112,17 @@ public static class MigrationModal
                 {
                     ImGui.Indent(20);
 
-                    ImGui.TextUnformatted("Content:");
+                    ImGui.TextUnformatted(TcLoc.T("Content:"));
                     using (ImRaii.Child($"Content##{name}", new Vector2(-1, 100), false))
                         ImGui.TextWrapped(macro.Content);
 
                     ImGui.Spacing();
-                    ImGui.TextUnformatted("Settings:");
-                    ImGui.BulletText($"Crafting Loop: {macro.Metadata.CraftingLoop}");
+                    ImGui.TextUnformatted(TcLoc.T("Settings:"));
+                    ImGui.BulletText(TcLoc.T($"Crafting Loop: {macro.Metadata.CraftingLoop}"));
                     if (macro.Metadata.CraftingLoop)
-                        ImGui.BulletText($"Loop Count: {macro.Metadata.CraftLoopCount}");
+                        ImGui.BulletText(TcLoc.T($"Loop Count: {macro.Metadata.CraftLoopCount}"));
                     if (macro.Metadata.TriggerEvents.Count > 0)
-                        ImGui.BulletText($"Trigger Events: {string.Join(", ", macro.Metadata.TriggerEvents)}");
+                        ImGui.BulletText(TcLoc.T($"Trigger Events: {string.Join(", ", macro.Metadata.TriggerEvents)}"));
 
                     ImGui.Unindent(20);
                 }
@@ -134,7 +134,7 @@ public static class MigrationModal
         child.Dispose();
         ImGui.Spacing();
 
-        ImGuiUtils.CenteredButtons(("Import Selected Macros", () => { ApplySelectedChanges(); Close(); }), ("Cancel", Close));
+        ImGuiUtils.CenteredButtons((TcLoc.T("Import Selected Macros"), () => { ApplySelectedChanges(); Close(); }), (TcLoc.T("Cancel"), Close));
     }
 
     private static float CalculateRequiredHeight()

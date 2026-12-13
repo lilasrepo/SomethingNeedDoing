@@ -69,11 +69,11 @@ public partial class VersionHistoryModal
         if (child)
         {
             if (_isLoading)
-                ImGui.Text("Loading commit history...");
+                ImGui.Text(TcLoc.T("Loading commit history..."));
             else if (!string.IsNullOrEmpty(_errorMessage))
                 ImGuiEx.Text(EzColor.RedBright, _errorMessage);
             else if (_commits.Count == 0)
-                ImGui.Text("No commit history available.");
+                ImGui.Text(TcLoc.T("No commit history available."));
             else
             {
                 foreach (var commit in _commits)
@@ -91,26 +91,26 @@ public partial class VersionHistoryModal
                     if (isCurrentVersion)
                     {
                         using var disabled = ImRaii.Disabled();
-                        ImGui.Button("Current Version", new Vector2(100, 0));
+                        ImGui.Button(TcLoc.L("Current Version"), new Vector2(100, 0));
                     }
                     else if (isLatestVersion)
                     {
-                        if (ImGui.Button("Update", new Vector2(100, 0)))
+                        if (ImGui.Button(TcLoc.L("Update"), new Vector2(100, 0)))
                             _ = UpdateToVersion(commit.Hash);
                     }
                     else
                     {
-                        if (ImGui.Button("Restore", new Vector2(100, 0)))
+                        if (ImGui.Button(TcLoc.L("Restore"), new Vector2(100, 0)))
                             _ = UpdateToVersion(commit.Hash);
                     }
 
-                    ImGuiEx.Text(ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled], $"Author: {commit.Author} - {commit.Date:g}");
+                    ImGuiEx.Text(ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled], TcLoc.T($"Author: {commit.Author} - {commit.Date:g}"));
                     ImGui.Separator();
                 }
             }
         }
 
-        ImGuiUtils.CenteredButtons(("Close", Close));
+        ImGuiUtils.CenteredButtons((TcLoc.T("Close"), Close));
     }
 
     private async Task UpdateToVersion(string commitHash)

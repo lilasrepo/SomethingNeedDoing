@@ -66,7 +66,7 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
     {
         ImGui.SetNextItemWidth(-1);
         var searchText = _state.SearchText;
-        if (ImGui.InputTextWithHint("##Search", "Search Folders & Macros...", ref searchText, 100))
+        if (ImGui.InputTextWithHint("##Search", TcLoc.T("Search Folders & Macros..."), ref searchText, 100))
             _state.SearchText = searchText;
         ImGui.Separator();
 
@@ -92,24 +92,24 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
     private void DrawMacroTreeHeader()
     {
         using var group = ImRaii.Group();
-        ImGui.TextColored(ImGuiColors.DalamudViolet, "FOLDERS");
+        ImGui.TextColored(ImGuiColors.DalamudViolet, TcLoc.T("FOLDERS"));
 
         var textWidth = ImGui.CalcTextSize("FOLDERS").X;
         ImGui.SameLine(textWidth + 15);
 
         if (ImGuiUtils.IconButton(_state.IsFolderSectionCollapsed ? FontAwesomeIcon.AngleDown : FontAwesomeIcon.AngleUp,
-            _state.IsFolderSectionCollapsed ? "Expand folder tree" : "Collapse folder tree"))
+            _state.IsFolderSectionCollapsed ? TcLoc.T("Expand folder tree") : TcLoc.T("Collapse folder tree")))
             _state.IsFolderSectionCollapsed ^= true;
 
         ImGui.SameLine(0, 5);
         using var style = ImRaii.PushStyle(ImGuiStyleVar.FramePadding, new Vector2(4, 4));
 
-        if (ImGuiUtils.IconButton(FontAwesomeIcon.FileAlt, "Create a new macro"))
+        if (ImGuiUtils.IconButton(FontAwesomeIcon.FileAlt, TcLoc.T("Create a new macro")))
             _createMacroModal.Open();
 
         ImGui.SameLine(0, 5);
 
-        if (ImGuiUtils.IconButton(FontAwesomeIcon.FolderPlus, "Create a new folder"))
+        if (ImGuiUtils.IconButton(FontAwesomeIcon.FolderPlus, TcLoc.T("Create a new folder")))
             TextInputModal.OpenCreateFolder();
     }
 
@@ -142,7 +142,7 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
         catch (Exception ex)
         {
             FrameworkLogger.Error(ex, "Error drawing folders");
-            ImGui.TextColored(ImGuiColors.DalamudRed, "Error loading folders");
+            ImGui.TextColored(ImGuiColors.DalamudRed, TcLoc.T("Error loading folders"));
         }
     }
 
@@ -194,7 +194,7 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
             var macros = C.GetMacrosInFolder(folderPath).ToList();
             if (macros.Count == 0)
             {
-                ImGui.TextColored(ImGuiColors.DalamudGrey, "No macros in this folder");
+                ImGui.TextColored(ImGuiColors.DalamudGrey, TcLoc.T("No macros in this folder"));
                 return;
             }
 
@@ -204,7 +204,7 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
         catch (Exception ex)
         {
             FrameworkLogger.Error(ex, $"Error loading macros in folder {folderPath}");
-            ImGui.TextColored(ImGuiColors.DalamudRed, "Error loading macros");
+            ImGui.TextColored(ImGuiColors.DalamudRed, TcLoc.T("Error loading macros"));
         }
     }
 
@@ -213,13 +213,13 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
         using var popup = ImRaii.ContextPopupItem($"##FolderContextMenu_{folderPath}");
         if (!popup) return;
 
-        ImGui.TextColored(ImGuiColors.DalamudViolet, $"Folder: {folderPath}");
+        ImGui.TextColored(ImGuiColors.DalamudViolet, TcLoc.T($"Folder: {folderPath}"));
         ImGui.Separator();
 
-        if (ImGui.MenuItem("Rename Folder"))
+        if (ImGui.MenuItem(TcLoc.L("Rename Folder")))
             TextInputModal.OpenRenameFolder(folderPath);
 
-        if (ImGui.MenuItem("Delete Folder"))
+        if (ImGui.MenuItem(TcLoc.L("Delete Folder")))
         {
             try
             {
@@ -230,12 +230,12 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
                 FrameworkLogger.Error(ex, "Error deleting folder");
             }
         }
-        ImGuiEx.Tooltip("Delete this folder and move all macros to root folder");
+        ImGuiEx.Tooltip(TcLoc.T("Delete this folder and move all macros to root folder"));
     }
 
     private void DrawSearchResults()
     {
-        ImGui.TextColored(ImGuiColors.DalamudViolet, "SEARCH RESULTS");
+        ImGui.TextColored(ImGuiColors.DalamudViolet, TcLoc.T("SEARCH RESULTS"));
 
         var allFolders = C.GetFolderPaths();
         var foundAnyFolders = false;
@@ -259,7 +259,7 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
         if (foundAnyFolders)
         {
             ImGui.Separator();
-            ImGui.TextColored(ImGuiColors.DalamudViolet, "MATCHING MACROS");
+            ImGui.TextColored(ImGuiColors.DalamudViolet, TcLoc.T("MATCHING MACROS"));
         }
 
         var foundAnyMacros = false;
@@ -270,7 +270,7 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
         }
 
         if (!foundAnyFolders && !foundAnyMacros)
-            ImGui.TextColored(ImGuiColors.DalamudGrey, "No matching folders or macros");
+            ImGui.TextColored(ImGuiColors.DalamudGrey, TcLoc.T("No matching folders or macros"));
     }
 
     private void DrawMacroTreeNode(ConfigMacro macro, bool showFolder, string? containingFolder = null)
@@ -304,7 +304,7 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
         if (ImGui.BeginDragDropSource())
         {
             ImGui.SetDragDropPayload(MacroDragPayload, Encoding.UTF8.GetBytes(macro.Id));
-            ImGui.Text($"Move {macro.Name}");
+            ImGui.Text(TcLoc.T($"Move {macro.Name}"));
             ImGui.EndDragDropSource();
         }
 
@@ -333,7 +333,7 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
             return;
 
         ImGui.SetDragDropPayload(FolderDragPayload, Encoding.UTF8.GetBytes(folderPath));
-        ImGui.Text($"Move folder {folderPath}");
+        ImGui.Text(TcLoc.T($"Move folder {folderPath}"));
         ImGui.EndDragDropSource();
     }
 
@@ -384,22 +384,22 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
         ImGui.TextColored(ImGuiColors.DalamudViolet, macro.Name);
         ImGui.Separator();
 
-        if (ImGuiUtils.IconMenuItem(FontAwesomeHelper.IconPlay, "Run"))
+        if (ImGuiUtils.IconMenuItem(FontAwesomeHelper.IconPlay, TcLoc.T("Run")))
         {
             scheduler.StartMacro(macro);
             ImGui.CloseCurrentPopup();
         }
 
-        if (ImGuiUtils.IconMenuItem(FontAwesomeHelper.IconCopy, "Copy Content"))
+        if (ImGuiUtils.IconMenuItem(FontAwesomeHelper.IconCopy, TcLoc.T("Copy Content")))
         {
             ImGui.SetClipboardText(macro.Content);
             ImGui.CloseCurrentPopup();
         }
 
-        if (ImGuiUtils.IconMenuItem(FontAwesomeHelper.IconRename, "Rename"))
+        if (ImGuiUtils.IconMenuItem(FontAwesomeHelper.IconRename, TcLoc.T("Rename")))
             TextInputModal.OpenRenameMacro(macro);
 
-        if (ImGuiUtils.IconMenuItem(FontAwesomeHelper.IconDelete, "Delete"))
+        if (ImGuiUtils.IconMenuItem(FontAwesomeHelper.IconDelete, TcLoc.T("Delete")))
         {
             var currentFolderId = _state.SelectedFolderId;
             scheduler.UnregisterDeletedMacro(macro);
@@ -417,19 +417,19 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
         if (macro is ConfigMacro configMacro && !macro.IsGitMacro)
         {
             ImGui.Separator();
-            using var typeMenu = ImRaii.Menu("Type");
+            using var typeMenu = ImRaii.Menu(TcLoc.L("Type"));
             if (typeMenu)
             {
                 var isNative = macro.Type == MacroType.Native;
                 var isLua = macro.Type == MacroType.Lua;
 
-                if (ImGui.MenuItem("Native", isNative))
+                if (ImGui.MenuItem(TcLoc.L("Native"), isNative))
                 {
                     configMacro.Type = MacroType.Native;
                     C.Save();
                 }
 
-                if (ImGui.MenuItem("Lua", isLua))
+                if (ImGui.MenuItem(TcLoc.L("Lua"), isLua))
                 {
                     configMacro.Type = MacroType.Lua;
                     C.Save();
@@ -438,14 +438,14 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
         }
 
         ImGui.Separator();
-        using var folderMenu = ImRaii.Menu("Move to folder");
+        using var folderMenu = ImRaii.Menu(TcLoc.L("Move to folder"));
         if (folderMenu)
         {
-            ImGui.TextColored(ImGuiColors.DalamudViolet, "Select destination folder:");
+            ImGui.TextColored(ImGuiColors.DalamudViolet, TcLoc.T("Select destination folder:"));
             ImGui.Separator();
 
             var isInRoot = string.IsNullOrEmpty(macro.FolderPath);
-            if (ImGui.MenuItem("Root", isInRoot))
+            if (ImGui.MenuItem(TcLoc.L("Root"), isInRoot))
             {
                 if (!isInRoot)
                 {
@@ -474,7 +474,7 @@ public class MacrosTab(IMacroScheduler scheduler, MacroEditor macroEditor, GitMa
             }
 
             ImGui.Separator();
-            if (ImGui.MenuItem("Create new folder..."))
+            if (ImGui.MenuItem(TcLoc.L("Create new folder...")))
                 TextInputModal.OpenCreateFolder();
         }
     }
