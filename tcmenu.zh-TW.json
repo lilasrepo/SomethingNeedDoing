@@ -1,0 +1,16 @@
+{
+  "project": "SomethingNeedDoing",
+  "hook": {
+    "file": "SomethingNeedDoing/Plugin.cs",
+    "after": "public Plugin(IDalamudPluginInterface pluginInterface)\n    {",
+    "expr": "pluginInterface"
+  },
+  "Punchline": {
+    "en": "Work work.",
+    "zh": "工作，工作。"
+  },
+  "Description": {
+    "en": "Now for more than crafting!",
+    "zh": "現在不只能用來製作了！"
+  }
+}

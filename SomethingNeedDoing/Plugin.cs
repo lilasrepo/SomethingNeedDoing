@@ -30,7 +30,7 @@ public partial class Plugin : IDalamudPlugin
     private readonly IHost _host;
 
     public Plugin(IDalamudPluginInterface pluginInterface)
-    {
+    { TcMenu.Init(pluginInterface);
         _pluginInterface = pluginInterface;
         P = this;
         ECommonsMain.Init(_pluginInterface, this, Module.ObjectFunctions, Module.DalamudReflector);

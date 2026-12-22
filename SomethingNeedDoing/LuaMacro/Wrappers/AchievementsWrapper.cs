@@ -17,9 +17,9 @@ public unsafe class AchievementsWrapper : IWrapper
     [Changelog("15.16")]
     public void RequestCompleted()
     {
-        // B1(api13): Achievement.RequestCompletedAchievements is absent from CS 6966; the list only loads once the game itself requests it (open the Achievements window)
-        // if (A->State == AchievementState.Invalid)
-        //     A->RequestCompletedAchievements();
+        // porting-note(api13): CS 6966 doesn't declare Achievement.RequestCompletedAchievements; same function, upstream's signature.
+        if (A->State == AchievementState.Invalid)
+            ((delegate* unmanaged<Achievement*, void>)Svc.SigScanner.ScanText("E8 ?? ?? ?? ?? 8B C3 48 8B 5C 24 ?? 48 8B 74 24 ?? 48 83 C4 20 5F C3 83 F8 02"))(A);
     }
 
     [LuaDocs(description: "Whether an achievement (Achievement row id) is complete. False until IsLoaded is true.")]
