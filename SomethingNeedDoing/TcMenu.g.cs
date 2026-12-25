@@ -9,7 +9,7 @@ internal static class TcMenu
     // property, English fallback, zh-TW
     private static readonly string[][] Texts =
     {
-        new[] { "Punchline", "Work work.", "工作，工作。" },
+        new[] { "Punchline", "Work work.", "執行加強版巨集與 Lua 腳本。" },
         new[] { "Description", "Now for more than crafting!", "現在不只能用來製作了！" },
     };
 
